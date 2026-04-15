@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: velnox
+    env: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node server.js
+    autoDeploy: true
+    envVars:
+      - key: VITE_CONTACT_ENDPOINT
+        value: /api/contact
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
