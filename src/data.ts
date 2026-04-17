@@ -136,8 +136,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: 'B2B 系統整合官網',
     client: '製造業 SaaS',
+    category: '企業系統',
     summary: '重整品牌定位與詢價流程後，網站詢單量提升 2.4 倍。',
     outcome: '高價詢問比例明顯提升，業務跟進時間減少 37%。',
+    before: '首頁資訊分散，訪客看完還是不知道下一步要做什麼。',
+    after: '首屏聚焦單一主訴求，讓詢問與轉換路徑變得很清楚。',
+    metricLabel: '詢單成長',
+    metricValue: '2.4x',
     stack: ['React', 'TailwindCSS', 'CRM API', 'GA4'],
     details: [
       '首頁改成單一主訴求，減少訪客迷路。',
@@ -148,8 +153,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '預約型服務官網',
     client: '健康顧問團隊',
+    category: '預約服務',
     summary: '用流程說明與價格透明化，提升預約轉換率。',
     outcome: '詢問更精準，無效來信下降 41%。',
+    before: '預約與洽詢都靠人工來回確認，流程很耗時。',
+    after: '時段、名額與通知整合後，預約變得更直覺。',
+    metricLabel: '無效來信',
+    metricValue: '-41%',
     stack: ['React', 'Framer Motion', 'Form API'],
     details: [
       '把服務分層，讓客戶快速找到適合方案。',
@@ -160,8 +170,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '接案品牌形象站',
     client: '設計工作室',
+    category: '品牌官網',
     summary: '黑金高級感視覺包裝，讓品牌更像精品服務。',
     outcome: '平均停留時間上升 68%，頁面跳出率下降。',
+    before: '原本網站比較像作品集，品牌感與成交感都不夠強。',
+    after: '重新整理後，更像高級服務官網，視覺與文案都更聚焦。',
+    metricLabel: '停留時間',
+    metricValue: '+68%',
     stack: ['React', 'SEO', 'Content Strategy'],
     details: [
       '使用玻璃卡片與金色光暈建立視覺記憶。',
@@ -172,8 +187,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '企業會員平台',
     client: '教育科技品牌',
+    category: '會員平台',
     summary: '重做登入、會員分級與內容權限後，訂閱續費率提升 29%。',
     outcome: '會員黏著度提高，後台營運更穩定。',
+    before: '會員內容與權限分散在不同頁面，管理很零碎。',
+    after: '登入、分級與內容權限整合後，續費與留存都更好。',
+    metricLabel: '續費率',
+    metricValue: '+29%',
     stack: ['React', 'Auth', 'Role Management'],
     details: [
       '會員等級與權限分層設計清楚。',
@@ -184,8 +204,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '電商購物平台',
     client: '生活選物品牌',
+    category: '電商平台',
     summary: '商品、購物車、金流與物流整合後，結帳流失率下降 23%。',
     outcome: '交易流程更順，客訴與漏單明顯降低。',
+    before: '購物流程步驟多，結帳中斷率偏高。',
+    after: '商品、金流與物流串好後，結帳變得更順。',
+    metricLabel: '結帳流失',
+    metricValue: '-23%',
     stack: ['React', 'Payments', 'Shipping API'],
     details: [
       '商品頁資訊層級重新整理。',
@@ -196,8 +221,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '預約 / 報名系統',
     client: '顧問與課程團隊',
+    category: '預約服務',
     summary: '預約名額、時段與通知整合，讓人工確認流程大幅減少。',
     outcome: '行政處理時間降低，預約成功率提高。',
+    before: '報名資料靠人工整理，確認流程常常延遲。',
+    after: '可直接看時段與名額，成功後自動通知。',
+    metricLabel: '處理時間',
+    metricValue: '-56%',
     stack: ['React', 'Calendar', 'Notification'],
     details: [
       '支援時段選擇與名額控管。',
@@ -208,8 +238,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: 'CRM 客戶管理系統',
     client: '業務導向公司',
+    category: '企業系統',
     summary: '把潛在客戶與跟進紀錄集中管理，銷售追蹤更明確。',
     outcome: '業務效率提升，重複溝通明顯下降。',
+    before: '客戶名單散在表單、信箱與個人紀錄裡。',
+    after: '把追蹤紀錄集中後，銷售漏斗一眼就看懂。',
+    metricLabel: '追蹤效率',
+    metricValue: '+34%',
     stack: ['React', 'CRM', 'Workflow'],
     details: [
       '名單來源與互動歷程一目了然。',
@@ -220,8 +255,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '訂單管理系統',
     client: '批發供應商',
+    category: '企業系統',
     summary: '訂單、付款與出貨狀態集中管理，處理流程更透明。',
     outcome: '訂單錯漏減少，回覆速度提升。',
+    before: '訂單狀態要靠人工作業回覆，容易漏單。',
+    after: '付款、出貨與紀錄集中後，處理效率大幅提升。',
+    metricLabel: '錯漏率',
+    metricValue: '-48%',
     stack: ['React', 'Orders', 'Status Tracking'],
     details: [
       '訂單狀態與付款資訊整合。',
@@ -232,8 +272,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '庫存管理系統',
     client: '零售通路品牌',
+    category: '企業系統',
     summary: '即時庫存、進出貨紀錄與警示功能上線後，備貨更準確。',
     outcome: '缺貨風險下降，盤點效率更高。',
+    before: '庫存更新不即時，常常發現缺貨才來補。',
+    after: '低庫存警示與紀錄同步後，備貨更精準。',
+    metricLabel: '缺貨風險',
+    metricValue: '-39%',
     stack: ['React', 'Inventory', 'Reports'],
     details: [
       '商品數量與異動紀錄即時更新。',
@@ -244,8 +289,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '後台管理系統',
     client: '多品牌集團',
+    category: '企業系統',
     summary: '將商品、會員、內容與權限統整進單一後台。',
     outcome: '內部操作一致，教育成本降低。',
+    before: '各模組分散在不同後台，操作方式不一致。',
+    after: '整合進單一後台後，內部維運更省力。',
+    metricLabel: '教育成本',
+    metricValue: '-31%',
     stack: ['React', 'Admin', 'Permissions'],
     details: [
       '後台導航與角色操作清楚。',
@@ -256,8 +306,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: '自動化流程系統',
     client: '營運團隊',
+    category: '整合自動化',
     summary: '通知、同步、排程與狀態更新自動化後，人工工作量明顯下降。',
     outcome: '流程處理更穩定，漏件率下降。',
+    before: '重複提醒與資料同步都得靠人工處理。',
+    after: '流程自動化後，團隊把時間留給更重要的事。',
+    metricLabel: '人工工時',
+    metricValue: '-52%',
     stack: ['React', 'Automation', 'Webhook'],
     details: [
       '重複任務由系統自動執行。',
@@ -268,8 +323,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: 'API 串接服務',
     client: '平台型服務商',
+    category: '整合自動化',
     summary: '把 LINE、Email、地圖與金流等外部服務串接到同一平台。',
     outcome: '系統整合後，維運流程更完整。',
+    before: '不同服務各自獨立，資料要手動搬來搬去。',
+    after: '串好 API 後，資料流與通知流程都變得一致。',
+    metricLabel: '整合效率',
+    metricValue: '+62%',
     stack: ['React', 'API', 'Integrations'],
     details: [
       '統一不同供應商的資料流程。',
@@ -280,8 +340,13 @@ export const caseStudies: CaseStudy[] = [
   {
     title: 'LINE 官方整合',
     client: '服務型品牌',
+    category: '整合自動化',
     summary: 'LINE Login、通知與客服導流串接後，聯絡轉換更順。',
     outcome: '客戶回覆速度加快，導流路徑更完整。',
+    before: '客戶想聯絡時，要先找資訊再跳轉，很容易流失。',
+    after: '整合 LINE 後，諮詢與通知動線更短。',
+    metricLabel: '回覆速度',
+    metricValue: '+44%',
     stack: ['LINE', 'Messaging', 'OAuth'],
     details: [
       '支援 LINE 立即聯絡動線。',
@@ -343,6 +408,26 @@ export const faqItems: FaqItem[] = [
   {
     question: '有提供維護嗎？',
     answer: '可提供上線後的內容更新、功能擴充與技術維運建議。',
+  },
+  {
+    question: '報價怎麼計算？',
+    answer: '會先依功能模組、頁面數、整合項目與交付時程估算區間，再依實際需求微調正式報價。',
+  },
+  {
+    question: '專案包含幾次修改？',
+    answer: '通常會在設計與開發節點各有確認與調整，細節可依專案規模訂定修改次數與驗收節點。',
+  },
+  {
+    question: '交付內容包含哪些？',
+    answer: '通常包含可上線網站、基礎 SEO、聯絡表單、部署設定，以及後續維護與擴充建議。',
+  },
+  {
+    question: '可以先做 MVP 再擴充嗎？',
+    answer: '可以，先做最能成交的核心模組，再根據實際使用情況逐步加會員、後台或自動化流程。',
+  },
+  {
+    question: '比較小的預算也可以合作嗎？',
+    answer: '可以先從單頁成交站、表單流程或局部系統開始，先把最有價值的部分做出來。',
   },
 ];
 

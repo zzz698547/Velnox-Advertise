@@ -17,6 +17,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 639px)').matches) {
+      setContactOpen(false);
+    }
+  }, []);
+
   return (
     <div className="relative min-h-screen overflow-hidden">
       <div className="noise-overlay" />
@@ -164,24 +170,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      <div className="fixed right-3 top-1/2 z-40 -translate-y-1/2">
-        <div className="flex items-center gap-3">
+      <div className="fixed right-1 top-1/2 z-40 -translate-y-1/2 max-sm:right-3 max-sm:top-auto max-sm:bottom-4 max-sm:translate-y-0 sm:right-2">
+        <div className="flex items-stretch gap-1 sm:gap-2">
           <button
             type="button"
             onClick={() => setContactOpen((value) => !value)}
-            className="flex h-14 w-14 items-center justify-center rounded-[18px] border border-cyan-300/20 bg-slate-950/90 text-white shadow-[0_18px_50px_rgba(15,23,42,0.55)] backdrop-blur-2xl transition hover:scale-[1.03] hover:border-cyan-300/35"
+            className="flex h-8 w-8 items-center justify-center rounded-[14px] border border-cyan-300/20 bg-slate-950/90 text-white shadow-[0_14px_34px_rgba(15,23,42,0.55)] backdrop-blur-2xl transition hover:scale-[1.03] hover:border-cyan-300/35 sm:h-11 sm:w-11 sm:rounded-[16px]"
             aria-label={contactOpen ? '收合聯絡選單' : '展開聯絡選單'}
           >
-            <span className="text-2xl leading-none">{contactOpen ? '−' : '+'}</span>
+            <span className="text-base leading-none sm:text-xl">{contactOpen ? '−' : '+'}</span>
           </button>
 
           {contactOpen ? (
-            <div className="flex flex-col items-center gap-3">
-              <div className="rounded-full border border-cyan-300/20 bg-white/5 px-4 py-2 text-center shadow-[0_18px_50px_rgba(15,23,42,0.55)] backdrop-blur-2xl">
-                <p className="text-[18px] font-semibold tracking-[0.06em] text-[#2f8fe8]">聯絡我們</p>
-              </div>
-
-              <div className="flex w-[122px] flex-col items-center rounded-[24px] border border-cyan-300/20 bg-[#0d74da] px-4 py-4 shadow-[0_24px_70px_rgba(15,23,42,0.55)]">
+            <div className="flex flex-col items-center">
+              <div className="flex w-[44px] flex-col items-center rounded-[18px] border border-cyan-300/20 bg-[#0d74da] px-1 py-1 shadow-[0_20px_60px_rgba(15,23,42,0.45)] sm:w-[60px] sm:rounded-[20px] sm:px-1.5 sm:py-1.5">
                 {contactChannels.map((channel, index) => {
                   const Icon = channel.icon;
                   const isLast = index === contactChannels.length - 1;
@@ -191,13 +193,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       href={channel.href}
                       target={channel.href.startsWith('http') ? '_blank' : undefined}
                       rel={channel.href.startsWith('http') ? 'noreferrer' : undefined}
-                      className={`flex h-[74px] w-full items-center justify-center rounded-[18px] text-white transition hover:scale-[1.03] ${
+                      className={`flex h-8 w-full items-center justify-center rounded-[13px] text-white transition hover:scale-[1.03] sm:h-10 sm:rounded-[14px] ${
                         isLast ? '' : 'border-b border-white/25'
                       }`}
                       aria-label={channel.label}
                     >
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0d74da] shadow-[0_8px_20px_rgba(15,23,42,0.22)]">
-                        <Icon size={24} />
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0d74da] shadow-[0_8px_20px_rgba(15,23,42,0.22)] sm:h-8 sm:w-8">
+                        <Icon size={12} className="sm:hidden" />
+                        <Icon size={16} className="hidden sm:block" />
                       </span>
                     </a>
                   );

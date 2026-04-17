@@ -16,6 +16,15 @@ export function FaqPage() {
         title="常見問題"
         description="先把客戶最在意的問題回答掉，讓聯絡前的阻力盡可能降低。"
       />
+      <GlassCard className="mt-8 p-6">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {['報價透明', '修改節點清楚', '交付與維護可延伸'].map((item) => (
+            <div key={item} className="rounded-[18px] border border-white/8 bg-white/5 px-4 py-3 text-sm text-white/74">
+              {item}
+            </div>
+          ))}
+        </div>
+      </GlassCard>
       <div className="mt-10 grid gap-4">
         {faqItems.map((item, index) => {
           const isOpen = openIndex === index;

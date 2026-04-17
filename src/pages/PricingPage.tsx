@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { CheckCircle2, Slash } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { ButtonLink } from '../components/Button';
 import { GlassCard, SectionTitle } from '../components/Glass';
@@ -35,6 +36,19 @@ const priceTableRows = [
   },
 ];
 
+const fitNotes = [
+  {
+    title: '適合誰',
+    icon: CheckCircle2,
+    items: ['想快速建立成交型網站', '想先確認預算級距', '需要案例 / FAQ / 表單的完整漏斗', '想把網站做成可擴充系統骨架'],
+  },
+  {
+    title: '不適合誰',
+    icon: Slash,
+    items: ['只想要單純模板套版', '沒有明確目標與內容', '預算與需求都完全未定', '希望一次做完所有功能但不分階段'],
+  },
+];
+
 export function PricingPage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -59,7 +73,30 @@ export function PricingPage() {
           </div>
         </div>
 
-        <div className="mt-8 overflow-hidden rounded-[20px] border border-white/10">
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {fitNotes.map((note) => {
+            const Icon = note.icon;
+            return (
+              <GlassCard key={note.title} className="p-5">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-cyan-300/15 bg-cyan-400/10 text-cyan-100">
+                    <Icon size={18} />
+                  </div>
+                  <p className="text-lg font-semibold text-white">{note.title}</p>
+                </div>
+                <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {note.items.map((item) => (
+                    <div key={item} className="rounded-[16px] border border-white/8 bg-white/5 px-4 py-3 text-sm leading-7 text-white/68">
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </GlassCard>
+            );
+          })}
+        </div>
+
+        <div className="mt-8 hidden overflow-hidden rounded-[20px] border border-white/10 lg:block">
           <div className="grid grid-cols-12 bg-white/6 px-4 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-white/55">
             <div className="col-span-2">等級</div>
             <div className="col-span-3">類型</div>
@@ -95,6 +132,33 @@ export function PricingPage() {
               </motion.div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-8 grid gap-4 lg:hidden">
+          {priceTableRows.map((row, index) => (
+            <motion.div
+              key={row.type}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ delay: index * 0.04 }}
+            >
+              <GlassCard className="p-5">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex rounded-full border border-cyan-300/18 bg-cyan-400/10 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-cyan-100">
+                    {row.level}
+                  </span>
+                  <p className="text-sm font-semibold text-gold-100">{row.range}</p>
+                </div>
+                <h4 className="mt-4 text-lg font-semibold text-white">{row.type}</h4>
+                <p className="mt-3 text-sm leading-7 text-white/68">{row.scope}</p>
+                <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-4">
+                  <span className="text-xs uppercase tracking-[0.22em] text-white/45">預估工期</span>
+                  <span className="text-sm text-white/70">{row.turnaround}</span>
+                </div>
+              </GlassCard>
+            </motion.div>
+          ))}
         </div>
       </GlassCard>
 

@@ -1,25 +1,22 @@
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  CheckCircle2,
   Cpu,
   Layers3,
+  MessageSquareMore,
+  Quote,
   ShieldCheck,
   Sparkles,
   Workflow,
-  Zap,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ButtonLink } from '../components/Button';
 import { GlassCard, SectionTitle } from '../components/Glass';
+import { ProcessShowcase } from '../components/ProcessShowcase';
 import { Seo } from '../components/Seo';
 import { LINE_URL, caseStudies, featureCards, serviceGroups, timeline } from '../data';
 
-const highlightStats = [
-  { value: '24+', label: '核心服務模組' },
-  { value: '3x', label: '提高詢價機會' },
-  { value: 'A+', label: '高端品牌感' },
-];
+const heroFacts = ['24+ 核心模組', '7 步驟交付', '可直接部署到 Render'];
 
 const advantages = [
   {
@@ -44,6 +41,49 @@ const advantages = [
   },
 ];
 
+const trustSignals = [
+  {
+    title: '透明報價',
+    description: '先確認功能與規模，再進入正式估算，降低來回猜測。',
+    icon: ShieldCheck,
+  },
+  {
+    title: '7 步驟交付',
+    description: '從訪談、規劃到驗收，每一段都有確認點與進度感。',
+    icon: Workflow,
+  },
+  {
+    title: '可擴充架構',
+    description: '先做好網站骨架，之後要接會員、後台或 API 都能延伸。',
+    icon: Cpu,
+  },
+  {
+    title: '即時聯絡',
+    description: 'LINE、電話、Gmail 都已預留，讓詢價動線更直接。',
+    icon: MessageSquareMore,
+  },
+];
+
+const industryPills = ['製造業', '教育科技', '顧問服務', '零售電商', '品牌官網', '企業系統'];
+
+const feedbackCards = [
+  {
+    label: '合作回饋摘要 · 顧問型專案',
+    title: '流程透明，內部很好決策',
+    description: '每一階段都能看到進度與確認點，讓客戶在決策過程中更安心。',
+  },
+  {
+    label: '合作回饋摘要 · 品牌站專案',
+    title: '文案與視覺更像成熟品牌',
+    description: '頁面不再只是展示功能，而是把品牌定位、案例與 CTA 串成成交路徑。',
+  },
+  {
+    label: '合作回饋摘要 · 系統整合專案',
+    title: '交付後也方便持續擴充',
+    description: '預留會員、後台與 API 結構，後續新增模組不需要整站重做。',
+  },
+];
+
 export function HomePage() {
   const logoUrl = '/velnox-logo-transparent.png';
 
@@ -57,9 +97,11 @@ export function HomePage() {
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_20%,rgba(59,130,246,0.18),transparent_22%),radial-gradient(circle_at_80%_15%,rgba(168,85,247,0.18),transparent_24%),radial-gradient(circle_at_60%_70%,rgba(96,165,250,0.12),transparent_24%)]" />
-        <div className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pb-28 lg:pt-16">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
-            <div className="relative z-10">
+        <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
+          <GlassCard className="relative overflow-hidden p-6 sm:p-8 lg:p-10">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.12),transparent_36%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.12),transparent_28%)]" />
+            <div className="relative grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
+              <div className="relative z-10">
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -93,7 +135,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.14 }}
-                className="mt-6 max-w-2xl text-base leading-8 text-white/70 sm:text-lg"
+                className="mt-6 max-w-lg text-base leading-8 text-white/70 sm:text-lg"
               >
                 Velnox 專注於客製化系統開發、自動化流程、企業平台建置與商業數位化，幫助品牌提升效率、整合流程、擴大營運。
               </motion.p>
@@ -104,99 +146,122 @@ export function HomePage() {
                 transition={{ delay: 0.2 }}
                 className="mt-10 flex flex-col gap-3 sm:flex-row"
               >
-              <ButtonLink to="/contact" className="justify-center">
-                立即諮詢
-              </ButtonLink>
-              <Link
-                to="/services"
-                className="focus-ring inline-flex items-center justify-center gap-2 rounded-[14px] border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-300/30 hover:bg-white/8 hover:text-cyan-100"
-              >
-                查看服務
-                <ArrowRight size={16} />
-              </Link>
+                <ButtonLink to="/contact" className="justify-center">
+                  查看價格
+                </ButtonLink>
                 <a
                   href={LINE_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="focus-ring inline-flex items-center justify-center gap-2 rounded-[14px] bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_20px_50px_rgba(59,130,246,0.28)] transition hover:scale-[1.02] hover:brightness-110"
+                  className="focus-ring inline-flex items-center justify-center gap-2 rounded-[14px] border border-cyan-300/18 bg-white/6 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-300/30 hover:bg-white/10 hover:text-cyan-100"
                 >
-                  LINE 立即聯絡
+                  立即諮詢
                   <ArrowRight size={16} />
                 </a>
+                <Link
+                  to="/services"
+                  className="focus-ring inline-flex items-center justify-center gap-2 rounded-[14px] border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-300/30 hover:bg-white/8 hover:text-cyan-100"
+                >
+                  查看服務
+                  <ArrowRight size={16} />
+                </Link>
               </motion.div>
 
-              <div className="mt-12 grid gap-4 sm:grid-cols-3">
-                {highlightStats.map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 16 }}
+              <div className="mt-9 flex flex-wrap gap-2">
+                {heroFacts.map((fact, index) => (
+                  <motion.span
+                    key={fact}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.26 + index * 0.05 }}
+                    transition={{ delay: 0.26 + index * 0.04 }}
+                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium tracking-[0.18em] text-white/68"
                   >
-                    <GlassCard className="p-5" hover={false}>
-                      <p className="font-display text-3xl font-bold text-white">{stat.value}</p>
-                      <p className="mt-2 text-sm leading-6 text-white/60">{stat.label}</p>
-                    </GlassCard>
-                  </motion.div>
+                    {fact}
+                  </motion.span>
                 ))}
               </div>
-            </div>
+              </div>
 
-            <div className="relative">
-              <div className="absolute -left-8 top-10 h-44 w-44 rounded-full bg-cyan-400/20 blur-3xl" />
-              <div className="absolute -right-2 top-4 h-60 w-60 rounded-full bg-violet-500/20 blur-3xl" />
-              <GlassCard className="relative overflow-hidden p-5 sm:p-6">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.25),transparent_36%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.22),transparent_28%),linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]" />
-                <div className="relative grid gap-4">
-                  <div className="flex items-center justify-between">
+              <div className="relative">
+                <div className="absolute -left-12 top-10 h-52 w-52 rounded-full bg-cyan-400/18 blur-3xl" />
+                <div className="absolute -right-6 top-6 h-72 w-72 rounded-full bg-violet-500/18 blur-3xl" />
+                <div className="relative grid gap-5">
+                  <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs uppercase tracking-[0.32em] text-cyan-100/55">System Preview</p>
-                      <h2 className="mt-2 text-2xl font-semibold text-white">Enterprise Dashboard</h2>
+                      <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Velnox Control Surface</h2>
                     </div>
                     <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-xs text-cyan-100">
                       Live
                     </span>
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-[1fr_0.88fr]">
-                    <div className="rounded-[20px] border border-white/10 bg-white/5 p-5">
+                  <div className="rounded-[24px] border border-white/10 bg-[#09101f]/80 p-5 shadow-[0_24px_80px_rgba(2,6,23,0.45)]">
+                    <div className="flex flex-col gap-4">
                       <div className="flex items-center gap-3">
-                        <img src={logoUrl} alt="Velnox Logo" className="h-9 w-auto" />
+                        <img src={logoUrl} alt="Velnox Logo" className="h-10 w-auto" />
                         <div className="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-100">
                           98.2% Health
                         </div>
                       </div>
-                      <div className="mt-6 grid gap-3">
-                        {[
-                          { label: '詢問轉換', value: '+42%' },
-                          { label: '流程自動化', value: '+71%' },
-                          { label: '營運效率', value: '+58%' },
-                        ].map((row) => (
-                          <div key={row.label} className="flex items-center justify-between rounded-[16px] border border-white/8 bg-black/20 px-4 py-3">
-                            <span className="text-sm text-white/68">{row.label}</span>
-                            <span className="font-display text-lg font-semibold text-cyan-100">{row.value}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
 
-                    <div className="grid gap-4">
-                      <div className="rounded-[20px] border border-white/10 bg-black/20 p-5">
-                        <p className="text-sm uppercase tracking-[0.28em] text-white/45">Trust Layer</p>
-                        <p className="mt-3 text-base leading-8 text-white/68">
-                          透明價格、清楚流程、強 CTA 與高級視覺，讓訪客快速建立信任。
-                        </p>
-                      </div>
-                      <div className="rounded-[20px] border border-cyan-300/20 bg-gradient-to-br from-cyan-400/10 via-white/5 to-violet-500/10 p-5 shadow-[0_0_40px_rgba(59,130,246,0.12)]">
-                        <p className="text-sm uppercase tracking-[0.28em] text-cyan-100/60">CTA</p>
-                        <p className="mt-3 text-lg font-semibold text-white">讓每一次點擊都朝詢價前進。</p>
+                      <div className="grid gap-3 sm:grid-cols-[1.15fr_0.85fr]">
+                        <div className="rounded-[18px] border border-white/8 bg-white/5 p-4">
+                          <p className="text-xs uppercase tracking-[0.28em] text-white/45">核心指標</p>
+                          <div className="mt-4 grid gap-3">
+                            {[
+                              { label: '詢問轉換', value: '+42%', width: '82%' },
+                              { label: '流程自動化', value: '+71%', width: '94%' },
+                              { label: '營運效率', value: '+58%', width: '88%' },
+                            ].map((row) => (
+                              <div key={row.label} className="grid gap-2">
+                                <div className="flex items-center justify-between text-sm text-white/70">
+                                  <span>{row.label}</span>
+                                  <span className="font-medium text-cyan-100">{row.value}</span>
+                                </div>
+                                <div className="h-2 overflow-hidden rounded-full bg-white/8">
+                                  <div
+                                    className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500"
+                                    style={{ width: row.width }}
+                                  />
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="grid gap-3">
+                          <div className="rounded-[18px] border border-white/8 bg-white/5 p-4">
+                            <p className="text-xs uppercase tracking-[0.28em] text-white/45">當前狀態</p>
+                            <p className="mt-3 text-base leading-7 text-white/68">
+                              需求、預算與交付節點已經被整理成可執行的專案路線。
+                            </p>
+                          </div>
+                          <div className="rounded-[18px] border border-cyan-300/18 bg-cyan-400/10 p-4">
+                            <p className="text-xs uppercase tracking-[0.28em] text-cyan-100/60">Conversion Focus</p>
+                            <p className="mt-3 text-lg font-semibold text-white">讓每一次點擊都朝詢價前進。</p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
+
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {[
+                      { label: '成交漏斗', value: '清楚' },
+                      { label: '擴充空間', value: '充足' },
+                      { label: '交付感', value: '穩定' },
+                    ].map((item) => (
+                      <div key={item.label} className="rounded-[18px] border border-white/8 bg-white/5 px-4 py-3">
+                        <p className="text-[10px] uppercase tracking-[0.26em] text-white/45">{item.label}</p>
+                        <p className="mt-2 text-base font-semibold text-white">{item.value}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </GlassCard>
+              </div>
             </div>
-          </div>
+          </GlassCard>
         </div>
       </section>
 
@@ -278,63 +343,11 @@ export function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <SectionTitle
-          eyebrow="Process"
+        <ProcessShowcase
           title="清楚的 7 步驟流程，讓客戶更安心"
           description="把合作節奏與交付方式透明化，是提高信任感與成交率的關鍵。"
+          steps={timeline}
         />
-        <div className="mt-10 grid gap-4">
-          {timeline.map((step, index) => (
-            <motion.div
-              key={step.title}
-              initial={{ opacity: 0, x: -18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ delay: index * 0.04 }}
-            >
-              <GlassCard className="p-6">
-                <div className="grid gap-4 md:grid-cols-[100px_1fr_120px] md:items-center">
-                  <div className="text-sm font-semibold uppercase tracking-[0.28em] text-cyan-100/60">
-                    0{index + 1}
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-white">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-white/65">{step.description}</p>
-                  </div>
-                  <p className="text-left text-sm text-white/55 md:text-right">{step.duration}</p>
-                </div>
-              </GlassCard>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <GlassCard className="overflow-hidden p-8 sm:p-12">
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div>
-              <p className="text-xs uppercase tracking-[0.38em] text-cyan-100/55">Call to Action</p>
-              <h2 className="mt-4 font-display text-3xl font-bold text-white sm:text-5xl">
-                準備好打造你的專屬系統了嗎？
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-white/68">
-                立即與 Velnox 聯絡，取得免費需求評估與系統規劃建議。
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-              <a
-                href={LINE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="focus-ring inline-flex items-center justify-center gap-2 rounded-[14px] bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_20px_50px_rgba(59,130,246,0.26)] transition hover:scale-[1.02] hover:brightness-110"
-              >
-                LINE 立即洽詢
-                <ArrowRight size={16} />
-              </a>
-              <ButtonLink to="/contact">填寫需求表單</ButtonLink>
-            </div>
-          </div>
-        </GlassCard>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -353,12 +366,93 @@ export function HomePage() {
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {caseStudies.map((item) => (
             <GlassCard key={item.title} className="p-6">
-              <p className="text-xs uppercase tracking-[0.28em] text-cyan-100/55">{item.client}</p>
-              <h3 className="mt-3 text-xl font-semibold text-white">{item.title}</h3>
-              <p className="mt-3 text-base leading-8 text-white/68">{item.summary}</p>
-              <p className="mt-5 text-base font-medium text-cyan-100">{item.outcome}</p>
+              <div className="flex h-full flex-col">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.28em] text-cyan-100/55">{item.client}</p>
+                    <h3 className="mt-3 text-xl font-semibold text-white">{item.title}</h3>
+                  </div>
+                  <span className="rounded-full border border-cyan-300/18 bg-cyan-400/10 px-3 py-1.5 text-xs font-semibold tracking-[0.16em] text-cyan-100">
+                    {item.metricValue}
+                  </span>
+                </div>
+                <p className="mt-3 text-base leading-8 text-white/68">{item.summary}</p>
+                <div className="mt-5 rounded-[18px] border border-white/8 bg-black/18 px-4 py-3">
+                  <p className="text-xs uppercase tracking-[0.24em] text-white/45">{item.metricLabel}</p>
+                  <p className="mt-2 text-sm leading-7 text-white/72">{item.outcome}</p>
+                </div>
+              </div>
             </GlassCard>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <GlassCard className="p-8 sm:p-10">
+            <p className="text-xs uppercase tracking-[0.38em] text-cyan-100/55">Trust</p>
+            <h2 className="mt-4 font-display text-3xl font-bold text-white sm:text-5xl">
+              合作回饋與信任素材
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-white/68">
+              不是把功能塞滿，而是先讓訪客知道風險怎麼控、流程怎麼走、交付怎麼驗收，這才是會成交的網站。
+            </p>
+
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              {trustSignals.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="rounded-[18px] border border-white/8 bg-white/5 p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-cyan-300/15 bg-cyan-400/10 text-cyan-100">
+                        <Icon size={18} />
+                      </div>
+                      <p className="text-base font-semibold text-white">{item.title}</p>
+                    </div>
+                    <p className="mt-3 text-sm leading-7 text-white/62">{item.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-2">
+              {industryPills.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium tracking-[0.18em] text-white/72"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </GlassCard>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {feedbackCards.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-100px' }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <GlassCard className="h-full p-6">
+                  <div className="flex h-full flex-col">
+                    <Quote className="text-cyan-100/55" size={18} />
+                    <p className="mt-4 text-xs uppercase tracking-[0.26em] text-cyan-100/55">{item.label}</p>
+                    <h3 className="mt-3 text-xl font-semibold text-white">{item.title}</h3>
+                    <p className="mt-4 text-base leading-8 text-white/65">{item.description}</p>
+                    <div className="mt-auto pt-6">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs tracking-[0.18em] text-white/60">
+                        <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+                        回饋摘要
+                      </span>
+                    </div>
+                  </div>
+                </GlassCard>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -386,6 +480,34 @@ export function HomePage() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </GlassCard>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <GlassCard className="overflow-hidden p-8 sm:p-12">
+          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div>
+              <p className="text-xs uppercase tracking-[0.38em] text-cyan-100/55">Call to Action</p>
+              <h2 className="mt-4 font-display text-3xl font-bold text-white sm:text-5xl">
+                準備好打造你的專屬系統了嗎？
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-white/68">
+                立即與 Velnox 聯絡，取得免費需求評估與系統規劃建議。
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+              <a
+                href={LINE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring inline-flex items-center justify-center gap-2 rounded-[14px] bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_20px_50px_rgba(59,130,246,0.26)] transition hover:scale-[1.02] hover:brightness-110"
+              >
+                LINE 立即洽詢
+                <ArrowRight size={16} />
+              </a>
+              <ButtonLink to="/contact">填寫需求表單</ButtonLink>
             </div>
           </div>
         </GlassCard>

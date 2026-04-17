@@ -26,8 +26,13 @@ export type ServiceGroup = {
 export type CaseStudy = {
   title: string;
   client: string;
+  category: string;
   summary: string;
   outcome: string;
+  before: string;
+  after: string;
+  metricLabel: string;
+  metricValue: string;
   stack: string[];
   details: string[];
 };
