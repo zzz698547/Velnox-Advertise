@@ -119,97 +119,59 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
       <footer className="border-t border-white/8 bg-black/30">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02))] p-6 shadow-[0_24px_90px_rgba(2,6,23,0.45)] sm:p-8 lg:p-10">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.12),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.12),transparent_28%)]" />
-            <div className="relative grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-              <div className="grid gap-6">
-                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-gold-300/20 bg-gold-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-100">
-                  Velnox
-                </div>
-                <div className="max-w-2xl">
-                  <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-                    讓系統不只是能用，而是能成交、能擴充、能長期陪品牌成長。
-                  </h2>
-                  <p className="mt-5 max-w-xl text-sm leading-8 text-white/66 sm:text-base">
-                    Velnox 的心路歷程，源自我們對「好系統應該真正服務品牌」的執著。
-                    從初期的客製化網站，到後來的自動化流程與企業平台建置，我們一路把想法落地，
-                    把複雜的營運變得更簡單、更穩定，也讓每個品牌都能用更高效率走向長期成長。
-                  </p>
-                </div>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
+            <div>
+              <p className="font-display text-2xl font-bold text-white">Velnox</p>
+              <p className="mt-4 max-w-md text-sm leading-7 text-white/65">
+                Velnox 的心路歷程，源自我們對「好系統應該真正服務品牌」的執著。
+                從初期的客製化網站，到後來的自動化流程與企業平台建置，我們一路把想法落地，
+                把複雜的營運變得更簡單、更穩定，也讓每個品牌都能用更高效率走向長期成長。
+              </p>
 
-                <div className="grid gap-3 sm:grid-cols-3">
-                  {[
-                    { label: '透明報價', value: '先釐清再報價' },
-                    { label: '7 步驟流程', value: '合作更安心' },
-                    { label: '可擴充架構', value: '之後能持續長大' },
-                  ].map((item) => (
-                    <div key={item.label} className="rounded-[18px] border border-white/8 bg-white/5 p-4">
-                      <p className="text-[10px] uppercase tracking-[0.26em] text-white/45">{item.label}</p>
-                      <p className="mt-2 text-sm font-medium leading-6 text-white/78">{item.value}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <ButtonLink to="/contact" className="justify-center">
-                    填寫需求表單
-                  </ButtonLink>
-                  <Link
-                    to="/pricing"
-                    className="focus-ring inline-flex items-center justify-center gap-2 rounded-[14px] border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-300/30 hover:bg-white/8 hover:text-gold-100"
-                  >
-                    查看價格
-                  </Link>
-                </div>
+              <div className="mt-6 grid max-w-xl gap-3 sm:grid-cols-3">
+                {[
+                  { label: '透明報價', value: '先釐清再報價' },
+                  { label: '7 步驟流程', value: '合作更安心' },
+                  { label: '可擴充架構', value: '之後能持續長大' },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-[18px] border border-white/8 bg-white/5 p-4">
+                    <p className="text-[10px] uppercase tracking-[0.26em] text-white/45">{item.label}</p>
+                    <p className="mt-2 text-sm font-medium leading-6 text-white/78">{item.value}</p>
+                  </div>
+                ))}
               </div>
+            </div>
 
-              <div className="relative">
-                <div className="absolute -right-6 -top-6 h-44 w-44 rounded-full bg-cyan-400/12 blur-3xl" />
-                <div className="absolute -bottom-10 left-10 h-52 w-52 rounded-full bg-violet-500/12 blur-3xl" />
-                <div className="relative rounded-[24px] border border-white/10 bg-[#0b1120]/85 p-5 shadow-[0_20px_70px_rgba(2,6,23,0.42)]">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.3em] text-gold-200/70">Contact</p>
-                      <h3 className="mt-2 text-2xl font-semibold text-white">立即聯絡</h3>
-                    </div>
-                    <span className="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-100">
-                      Available
-                    </span>
-                  </div>
-
-                  <div className="mt-5 grid gap-3">
-                    {contactChannels.map((channel) => {
-                      const Icon = channel.icon;
-                      return (
-                        <a
-                          key={channel.label}
-                          href={channel.href}
-                          target={channel.href.startsWith('http') ? '_blank' : undefined}
-                          rel={channel.href.startsWith('http') ? 'noreferrer' : undefined}
-                          className="group flex items-center gap-4 rounded-[20px] border border-white/10 bg-white/5 p-4 transition hover:border-cyan-300/25 hover:bg-white/8"
-                        >
-                          <span className="flex h-11 w-11 items-center justify-center rounded-[15px] border border-cyan-300/15 bg-cyan-400/10 text-cyan-100 transition group-hover:bg-cyan-400/15 group-hover:text-white">
-                            <Icon size={18} />
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-semibold text-white">{channel.label}</span>
-                            <span className="mt-1 block truncate text-xs leading-6 text-white/55">
-                              {channel.label === 'LINE' ? '立即私訊' : channel.label === '電話' ? PHONE_NUMBER : EMAIL_ADDRESS}
-                            </span>
-                          </span>
-                          <span className="text-xs uppercase tracking-[0.24em] text-white/40 transition group-hover:text-cyan-100">
-                            Open
-                          </span>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-200/70">Contact</p>
+              <div className="mt-4 grid gap-3">
+                {contactChannels.map((channel) => {
+                  const Icon = channel.icon;
+                  return (
+                    <a
+                      key={channel.label}
+                      href={channel.href}
+                      target={channel.href.startsWith('http') ? '_blank' : undefined}
+                      rel={channel.href.startsWith('http') ? 'noreferrer' : undefined}
+                      className="group flex items-center gap-3 rounded-[18px] border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/78 transition hover:border-white/20 hover:bg-white/8 hover:text-white"
+                    >
+                      <span className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-cyan-300/15 bg-cyan-400/10 text-cyan-100 transition group-hover:bg-cyan-400/15 group-hover:text-white">
+                        <Icon size={18} />
+                      </span>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="font-medium">{channel.label}</span>
+                        <span className="truncate text-xs text-white/48">
+                          {channel.label === 'LINE' ? '立即私訊' : channel.label === '電話' ? PHONE_NUMBER : EMAIL_ADDRESS}
+                        </span>
+                      </span>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 border-t border-white/8 px-2 pt-5 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border-t border-white/8 pt-5 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs tracking-[0.22em] text-white/70">
                 SSL 認證
