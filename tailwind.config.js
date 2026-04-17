@@ -50,8 +50,8 @@ export default {
         xl2: '1rem',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
-        body: ['"M PLUS Rounded 1c"', '"Microsoft JhengHei UI"', '"PingFang TC"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+        body: ['"Noto Sans TC"', '"Inter"', '"Microsoft JhengHei UI"', '"PingFang TC"', 'system-ui', 'sans-serif'],
       },
     },
   },
